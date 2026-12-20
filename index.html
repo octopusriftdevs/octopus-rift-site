@@ -437,14 +437,14 @@ body {
 
     if (data.isHome) {
       stage.innerHTML = `
-        <div class="flex-1 flex flex-col items-start justify-end lg:justify-center pl-2 sm:pl-4 lg:pl-12 pb-6 lg:pb-0">
-          <div class="flex flex-col items-start text-left gap-2.5 sm:gap-3.5">
+        <div class="flex-1 w-full flex flex-col items-start justify-end lg:w-1/2 lg:items-center lg:justify-center pl-2 sm:pl-4 lg:pl-0 pb-6 lg:pb-10">
+          <div class="flex flex-col items-start lg:items-center text-left lg:text-center gap-2.5 sm:gap-3.5">
             <img
               src="weblogo.png"
               alt="Octopus Rift logo"
               class="w-60 sm:w-64 md:w-72 max-w-[78%] h-auto drop-shadow-[0_0_35px_rgba(56,214,255,0.45)] transition-all duration-300"
             />
-            <div class="mt-0.5 pl-1">
+            <div class="mt-0.5 pl-1 lg:pl-0">
               <span class="font-hud text-sm sm:text-base tracking-[0.26em] uppercase text-cyan-200 drop-shadow">
                 Seeding Worlds
               </span>
@@ -462,14 +462,14 @@ body {
           <div class="px-3.5 py-3 rounded bg-[#090517]/82 border-l-2 border-fuchsia-400 text-xs sm:text-sm text-slate-200 leading-relaxed">
             Charitable donations help us provide support to Student Education Enrichment, 3D Printing, Digital Media, Student Robotics, and Scholarships.
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
             <a
               href="${PAYPAL_DONATE_URL}"
               target="_blank"
               rel="noopener noreferrer"
               class="hud-nav-btn hud-donate sm:w-auto"
             >DONATE VIA PAYPAL</a>
-            <span class="font-hud text-[11px] tracking-[0.18em] uppercase text-fuchsia-200/80">Octopus Rift</span>
+            <span class="font-hud text-[11px] tracking-[0.18em] uppercase text-fuchsia-200/80 text-center sm:text-right shrink-0">Octopus Rift</span>
           </div>
         </div>
       `;
@@ -483,9 +483,9 @@ body {
             </div>
           `).join('')}
         </div>
-        <div class="pt-3 flex items-center justify-between gap-3">
+        <div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <button type="button" data-nav="${data.actionTarget}" class="hud-nav-btn sm:w-auto">${data.actionLabel}</button>
-          <span class="font-hud text-[11px] tracking-[0.18em] uppercase text-fuchsia-200/80">Octopus Rift</span>
+          <span class="font-hud text-[11px] tracking-[0.18em] uppercase text-fuchsia-200/80 text-center sm:text-right shrink-0">Octopus Rift</span>
         </div>
       `;
     }
