@@ -253,13 +253,28 @@ body {
 <!-- Faithful Rounded-Rectangle Hero Card -->
 <section id="heroCard" class="hero-card" aria-label="Octopus Rift Hero Layout">
 
-  <!-- Uploaded Hero Image Backdrop (with SVG fallback if needed) -->
+  <!-- Uploaded Hero Image Backdrop (with extension fallback + SVG fallback) -->
   <img
 	id="heroBackdropImg"
 	src="heroBackdropImg.JPEG"
 	alt="Octopus Rift cyberpunk hero backdrop"
 	class="hero-backdrop-img"
-	onerror="this.style.display='none'; document.getElementById('fallbackArtwork').classList.remove('hidden');"
+	data-fallbacks='["heroBackdropImg.jpeg","heroBackdropImg.jpg","heroBackdropImg.png"]'
+	onerror="(function(img){
+	  if (!img.dataset.tried) {
+		try { img.dataset.fallbacks = JSON.parse(img.dataset.fallbacks || '[]'); } catch(e) { img.dataset.fallbacks = []; }
+		img.dataset.tried = '0';
+	  }
+	  const list = Array.isArray(img.dataset.fallbacks) ? img.dataset.fallbacks : [];
+	  const idx = Number(img.dataset.tried);
+	  if (idx < list.length) {
+		img.dataset.tried = String(idx + 1);
+		img.src = list[idx];
+		return;
+	  }
+	  img.style.display = 'none';
+	  document.getElementById('fallbackArtwork').classList.remove('hidden');
+	})(this);"
   />
 
   <!-- Fallback Inline SVG Artwork -->
