@@ -68,6 +68,8 @@ body {
     aspect-ratio: auto;
     max-height: none;
     min-height: 640px;
+    display: flex;
+    flex-direction: column;
   }
 }
 
@@ -314,7 +316,7 @@ body {
     <div class="card-vignette"></div>
 
     <!-- Content Container -->
-    <div class="relative z-10 h-full flex flex-col justify-between p-4 sm:p-6 lg:p-7">
+    <div class="relative z-10 flex-1 w-full flex flex-col justify-between p-4 sm:p-6 lg:p-7">
 
       <!-- Navigation Bar (3-column grid on mobile, inline on desktop) -->
       <header class="w-full">
