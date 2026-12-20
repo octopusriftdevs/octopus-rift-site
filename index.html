@@ -253,28 +253,13 @@ body {
 <!-- Faithful Rounded-Rectangle Hero Card -->
 <section id="heroCard" class="hero-card" aria-label="Octopus Rift Hero Layout">
 
-  <!-- Uploaded Hero Image Backdrop (with extension fallback + SVG fallback) -->
+  <!-- Uploaded Hero Image Backdrop (with SVG fallback if needed) -->
   <img
 	id="heroBackdropImg"
 	src="heroBackdropImg.JPEG"
 	alt="Octopus Rift cyberpunk hero backdrop"
 	class="hero-backdrop-img"
-	data-fallbacks='["heroBackdropImg.jpeg","heroBackdropImg.jpg","heroBackdropImg.png"]'
-	onerror="(function(img){
-	  if (!img.dataset.tried) {
-		try { img.dataset.fallbacks = JSON.parse(img.dataset.fallbacks || '[]'); } catch(e) { img.dataset.fallbacks = []; }
-		img.dataset.tried = '0';
-	  }
-	  const list = Array.isArray(img.dataset.fallbacks) ? img.dataset.fallbacks : [];
-	  const idx = Number(img.dataset.tried);
-	  if (idx < list.length) {
-		img.dataset.tried = String(idx + 1);
-		img.src = list[idx];
-		return;
-	  }
-	  img.style.display = 'none';
-	  document.getElementById('fallbackArtwork').classList.remove('hidden');
-	})(this);"
+	onerror="this.style.display='none'; document.getElementById('fallbackArtwork').classList.remove('hidden');"
   />
 
   <!-- Fallback Inline SVG Artwork -->
@@ -435,71 +420,3 @@ body {
 		<div class="mt-4 space-y-4">
 		  <div class="px-3.5 py-3 rounded bg-[#090517]/82 border-l-2 border-fuchsia-400 text-xs sm:text-sm text-slate-200 leading-relaxed">
 			Charitable donations help us provide support to Student Education Enrichment, 3D Printing, Digital Media, Student Robotics, and Scholarships.
-		  </div>
-		  <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-			<a
-			  href="${PAYPAL_DONATE_URL}"
-			  target="_blank"
-			  rel="noopener noreferrer"
-			  class="hud-nav-btn hud-donate"
-			>DONATE VIA PAYPAL</a>
-			<span class="font-hud text-[11px] tracking-[0.18em] uppercase text-fuchsia-200/80">Octopus Rift</span>
-		  </div>
-		</div>
-	  `;
-	} else {
-	  bodyHtml = `
-		<div class="mt-3.5 space-y-2">
-		  ${data.pillars.map((p) => `
-			<div class="px-3 py-2.5 rounded bg-[#090517]/78 border-l-2 border-cyan-400">
-			  <div class="font-hud text-xs sm:text-sm font-semibold uppercase tracking-wider text-white">${p.title}</div>
-			  <p class="text-xs text-slate-300 mt-0.5 leading-snug">${p.copy}</p>
-			</div>
-		  `).join('')}
-		  <div class="pt-1.5 flex items-center justify-between gap-3">
-			<button type="button" data-nav="${data.actionTarget}" class="hud-nav-btn">${data.actionLabel}</button>
-			<span class="font-hud text-[11px] tracking-[0.18em] uppercase text-fuchsia-200/80">Octopus Rift</span>
-		  </div>
-		</div>
-	  `;
-	}
-
-	stage.innerHTML = `
-	  <div class="cyber-box my-auto w-full max-w-[590px] lg:ml-4 p-5 sm:p-6">
-		<div class="flex items-center justify-between gap-2">
-		  <span class="font-hud text-[11px] tracking-[0.22em] uppercase text-cyan-300">${data.tag}</span>
-		</div>
-		<h1 class="font-hud text-2xl sm:text-3xl font-semibold tracking-wider text-white mt-1.5">
-		  ${data.heading}
-		</h1>
-		<p class="text-xs sm:text-sm text-slate-200/90 mt-1 leading-relaxed">
-		  ${data.lead}
-		</p>
-		${bodyHtml}
-	  </div>
-	`;
-
-	stage.querySelectorAll('[data-nav]').forEach((el) => {
-	  el.addEventListener('click', () => navigateTo(el.getAttribute('data-nav')));
-	});
-  }
-
-  function navigateTo(target) {
-	if (!target || target === state.page) return;
-	stage.classList.add('is-leaving');
-	setTimeout(() => {
-	  state.page = target;
-	  renderStage();
-	  stage.classList.remove('is-leaving');
-	}, 140);
-  }
-
-  navButtons.forEach((btn) => {
-	btn.addEventListener('click', () => navigateTo(btn.getAttribute('data-nav')));
-  });
-
-  renderStage();
-})();
-</script>
-</body>
-</html>
