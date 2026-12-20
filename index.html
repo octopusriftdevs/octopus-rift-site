@@ -44,7 +44,7 @@ body {
   font-family: 'Josefin Sans', sans-serif;
 }
 
-/* Centered rounded-rectangle hero card matching heroBackdropImg.JPEG */
+/* Centered rounded-rectangle hero card matching heroBackdropImg.png */
 .hero-card {
   position: relative;
   width: 100%;
@@ -237,34 +237,6 @@ body {
   border-right: 2px solid #e879f9;
 }
 
-/* Home logo: frameless, left of the hero backdrop centerline */
-.home-logo-stage {
-  width: 44%;
-  max-width: 460px;
-  margin-left: 4%;
-  margin-right: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.home-logo-img {
-  display: block;
-  max-width: 100%;
-  max-height: clamp(190px, 34vh, 330px);
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 24px rgba(168, 85, 247, 0.35));
-}
-
-@media (max-width: 768px) {
-  .home-logo-stage {
-	width: 58%;
-	margin-left: 2%;
-  }
-}
-
 .stage-swap {
   transition: opacity 0.22s ease, transform 0.22s ease;
 }
@@ -319,7 +291,7 @@ body {
   <!-- Content Layer inside Hero Card -->
   <div class="relative z-10 h-full flex flex-col justify-between p-5 sm:p-7 lg:p-8">
 
-	<!-- Top HUD Hotspot / Button Bar -->
+	<!-- Top-Right HUD Hotspot / Button Bar -->
 	<header class="flex items-center justify-start gap-3">
 	  <nav aria-label="Primary HUD Navigation" class="flex flex-wrap items-center justify-start gap-2 sm:gap-2.5">
 		<button type="button" data-nav="home" class="hud-nav-btn">HOME</button>
@@ -331,8 +303,8 @@ body {
 	  </nav>
 	</header>
 
-	<!-- Left Stage: Frameless weblogo.png on Home, HUD box on subpages -->
-	<main id="stageContainer" class="stage-swap my-auto w-full pt-6 lg:pt-0">
+	<!-- Left Stage: Renders the HUD box for Home (embedded weblogo.png) and all subpages -->
+	<main id="stageContainer" class="stage-swap my-auto w-full max-w-[590px] pt-6 lg:pt-0 lg:pl-4">
 	  <!-- Rendered by JavaScript -->
 	</main>
 
@@ -425,7 +397,7 @@ body {
 
   function renderStage() {
 	const current = state.page;
-	heroCard.classList.toggle('is-subpage', current !== 'home');
+	heroCard.classList.add('is-subpage');
 
 	navButtons.forEach((btn) => {
 	  if (btn.getAttribute('data-nav') === current) {
@@ -440,11 +412,11 @@ body {
 
 	if (data.isHomeImage) {
 	  stage.innerHTML = `
-		<div class="home-logo-stage">
+		<div class="cyber-box p-5 sm:p-6 flex items-center justify-center min-h-[160px]">
 		  <img
 			src="${data.imageSrc}"
 			alt="${data.imageAlt}"
-			class="home-logo-img"
+			class="max-h-44 w-auto max-w-full object-contain rounded"
 		  />
 		</div>
 	  `;
@@ -488,7 +460,7 @@ body {
 	}
 
 	stage.innerHTML = `
-	  <div class="cyber-box w-full max-w-[590px] lg:ml-4 p-5 sm:p-6">
+	  <div class="cyber-box p-5 sm:p-6">
 		<div class="flex items-center justify-between gap-2">
 		  <span class="font-hud text-[11px] tracking-[0.22em] uppercase text-cyan-300">${data.tag}</span>
 		</div>
