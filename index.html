@@ -488,4 +488,41 @@ body {
 	}
 
 	stage.innerHTML = `
-	  <div class="cyber-box w-full max-w-[590px] lg:
+	  <div class="cyber-box w-full max-w-[590px] lg:ml-4 p-5 sm:p-6">
+		<div class="flex items-center justify-between gap-2">
+		  <span class="font-hud text-[11px] tracking-[0.22em] uppercase text-cyan-300">${data.tag}</span>
+		</div>
+		<h1 class="font-hud text-2xl sm:text-3xl font-semibold tracking-wider text-white mt-1.5">
+		  ${data.heading}
+		</h1>
+		<p class="text-xs sm:text-sm text-slate-200/90 mt-1 leading-relaxed">
+		  ${data.lead}
+		</p>
+		${bodyHtml}
+	  </div>
+	`;
+
+	stage.querySelectorAll('[data-nav]').forEach((el) => {
+	  el.addEventListener('click', () => navigateTo(el.getAttribute('data-nav')));
+	});
+  }
+
+  function navigateTo(target) {
+	if (!target || target === state.page) return;
+	stage.classList.add('is-leaving');
+	setTimeout(() => {
+	  state.page = target;
+	  renderStage();
+	  stage.classList.remove('is-leaving');
+	}, 140);
+  }
+
+  navButtons.forEach((btn) => {
+	btn.addEventListener('click', () => navigateTo(btn.getAttribute('data-nav')));
+  });
+
+  renderStage();
+})();
+</script>
+</body>
+</html>
